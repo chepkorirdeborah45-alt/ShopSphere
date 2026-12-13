@@ -33,8 +33,8 @@
 
             <div class="nav-actions">
                 <button class="icon-btn" id="searchToggle" aria-label="Open search" aria-expanded="false">
-    <i class="fa-solid fa-magnifying-glass"></i>
-</button>
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
 
                 <a href="#" class="icon-btn" aria-label="Wishlist">
                     <i class="fa-regular fa-heart"></i>
@@ -53,14 +53,15 @@
                 </button>
             </div>
         </nav>
+
         <div class="search-container container" id="searchContainer">
-    <input
-        type="search"
-        id="productSearch"
-        placeholder="Search products..."
-        aria-label="Search products"
-    >
-</div>
+            <input
+                type="search"
+                id="productSearch"
+                placeholder="Search products..."
+                aria-label="Search products"
+            >
+        </div>
     </header>
 
     <main>
@@ -130,32 +131,32 @@
                     <h2>Find what you're <span>looking for.</span></h2>
                 </div>
 
-                <a href="#" class="text-link">
-                    View all categories
+                <a href="#products" class="text-link" id="showAllProducts">
+                    View all products
                     <i class="fa-solid fa-arrow-right"></i>
                 </a>
             </div>
 
             <div class="category-grid">
-                <a href="#" class="category-card">
+                <a href="#products" class="category-card" data-category="electronics">
                     <i class="fa-solid fa-mobile-screen-button"></i>
                     <h3>Electronics</h3>
                     <span>Explore products</span>
                 </a>
 
-                <a href="#" class="category-card">
+                <a href="#products" class="category-card" data-category="fashion">
                     <i class="fa-solid fa-shirt"></i>
                     <h3>Fashion</h3>
                     <span>Explore products</span>
                 </a>
 
-                <a href="#" class="category-card">
+                <a href="#products" class="category-card" data-category="home & living">
                     <i class="fa-solid fa-couch"></i>
                     <h3>Home & Living</h3>
                     <span>Explore products</span>
                 </a>
 
-                <a href="#" class="category-card">
+                <a href="#products" class="category-card" data-category="books">
                     <i class="fa-solid fa-book-open"></i>
                     <h3>Books</h3>
                     <span>Explore products</span>
@@ -170,7 +171,7 @@
                     <h2>Featured <span>discoveries.</span></h2>
                 </div>
 
-                <a href="#" class="text-link">
+                <a href="#products" class="text-link" id="showAllProductsBottom">
                     Explore all products
                     <i class="fa-solid fa-arrow-right"></i>
                 </a>
@@ -237,9 +238,10 @@
                     </div>
                 </article>
             </div>
+
             <p class="no-results" id="noResults" hidden>
-    No products found. Try another search.
-</p>
+                No products found. Try another search.
+            </p>
         </section>
 
         <section class="about-section container" id="about">

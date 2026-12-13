@@ -1,5 +1,4 @@
 
-// Mobile navigation
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 const navItems = navLinks.querySelectorAll("a");
@@ -35,7 +34,14 @@ const productSearch = document.getElementById("productSearch");
 const productCards = document.querySelectorAll(".product-card");
 const noResults = document.getElementById("noResults");
 
-// Filter products
+// Category filtering elements
+const categoryCards = document.querySelectorAll(".category-card");
+const showAllProducts = document.getElementById("showAllProducts");
+const showAllProductsBottom = document.getElementById("showAllProductsBottom");
+
+let selectedCategory = "";
+
+// Filter products using search and category
 function filterProducts() {
     const searchTerms = productSearch.value
         .toLowerCase()
@@ -51,9 +57,14 @@ function filterProducts() {
 
         const productDetails = `${productName} ${productCategory}`.split(/\W+/);
 
-        const matches = searchTerms.every((term) =>
+        const matchesSearch = searchTerms.every((term) =>
             productDetails.includes(term)
         );
+
+        const matchesCategory = !selectedCategory ||
+            productCategory === selectedCategory;
+
+        const matches = matchesSearch && matchesCategory;
 
         card.style.display = matches ? "" : "none";
 
@@ -89,3 +100,21 @@ searchToggle.addEventListener("click", () => {
 
 // Search as the customer types
 productSearch.addEventListener("input", filterProducts);
+
+// Filter by selected category
+categoryCards.forEach((categoryCard) => {
+    categoryCard.addEventListener("click", () => {
+        selectedCategory = categoryCard.dataset.category.toLowerCase();
+        filterProducts();
+    });
+});
+
+// Show all products
+function resetFilters() {
+    selectedCategory = "";
+    productSearch.value = "";
+    filterProducts();
+}
+
+showAllProducts.addEventListener("click", resetFilters);
+showAllProductsBottom.addEventListener("click", resetFilters);
